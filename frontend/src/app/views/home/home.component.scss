@@ -1,6 +1,5 @@
 .hero {
   min-height: 570px;
-
   display: flex;
   align-items: center;
 
@@ -8,7 +7,7 @@
     linear-gradient(
       90deg,
       rgba(0, 0, 0, 0.72),
-      rgba(0, 0, 0, 0.25)
+      rgba(0, 0, 0, 0.2)
     ),
     url('/images/hero.jpg') center/cover;
 
@@ -16,130 +15,174 @@
 }
 
 .hero-content {
-  max-width: var(--container-width);
-}
-
-.eyebrow {
-  color: var(--color-primary);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.hero h1 {
-  max-width: 750px;
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.15;
-  margin: 20px 0;
-}
-
-.hero p {
-  max-width: 580px;
-  font-size: 18px;
-  line-height: 1.7;
-  color: #EEEEEE;
-}
-
-.hero-button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 15px 25px;
-  background: var(--color-primary);
-  color: white;
-  border-radius: 5px;
-  font-weight: 600;
-}
-
-.introduction {
-  padding-block: 90px;
-  text-align: center;
-
-  h2 {
-    font-size: 34px;
+  h1 {
+    max-width: 750px;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
   }
 
   p {
-    max-width: 750px;
-    margin: 20px auto;
-    line-height: 1.8;
-    color: var(--color-text-light);
+    max-width: 580px;
+    font-size: 18px;
+    color: #EEEEEE;
   }
 }
 
-.services {
-  padding-block: 80px;
-  background: var(--color-background-alt);
+.btn-primary,
+.btn-light {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  margin-top: 20px;
+}
 
-  h2 {
-    font-size: 34px;
-    margin-bottom: 35px;
-  }
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-light {
+  background: white;
+  color: var(--color-text);
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.about-content h2 {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.about-content p {
+  color: var(--color-text-light);
+}
+
+.text-link {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.services-section,
+.projects-section {
+  background: var(--color-background-alt);
 }
 
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-.service-card {
+.material-card,
+.project-card {
   background: white;
-  padding: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
   border: 1px solid var(--color-border);
+}
 
-  h3 {
-    font-size: 19px;
-  }
+.material-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
 
-  p {
-    color: var(--color-text-light);
-    line-height: 1.6;
-  }
+.material-card div,
+.project-content {
+  padding: 20px;
+}
+
+.material-card p,
+.project-content p {
+  color: var(--color-text-light);
+  font-size: 14px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.project-content span {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.section-action {
+  text-align: center;
+  margin-top: 40px;
 }
 
 .contact-section {
-  padding-block: 80px;
+  padding: 80px 0;
+  background: var(--color-primary);
+  color: white;
   text-align: center;
 
-  h2 {
-    font-size: 34px;
+  .eyebrow {
+    color: white;
   }
 
-  a {
-    display: inline-block;
-    background: var(--color-primary);
-    color: white;
-    padding: 14px 25px;
-    border-radius: 5px;
-    margin-top: 15px;
+  p {
+    max-width: 600px;
+    margin-inline: auto;
   }
 }
 
-@media (max-width: 850px) {
-  .services-grid {
+@media (max-width: 950px) {
+  .services-grid,
+  .materials-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .about-section {
+    gap: 30px;
+  }
 }
 
-@media (max-width: 550px) {
-  .services-grid {
+@media (max-width: 600px) {
+  .about-section,
+  .services-grid,
+  .materials-grid,
+  .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-image img {
+    height: 280px;
   }
 
   .hero {
     min-height: 480px;
-  }
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-@media (min-width: 1000px) {
-  .services-grid {
-    grid-template-columns: repeat(4, 1fr);
   }
 }

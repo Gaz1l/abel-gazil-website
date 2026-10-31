@@ -1,3 +1,4 @@
+<!-- HERO -->
 <section class="hero">
   <div class="container hero-content">
 
@@ -16,61 +17,198 @@
       reabilitação de edifícios.
     </p>
 
-    <a routerLink="/contactos" class="hero-button">
+    <a routerLink="/contactos" class="btn-primary">
       Solicitar orçamento
     </a>
 
   </div>
 </section>
 
-<section class="introduction container">
 
-  <span class="eyebrow">A NOSSA EMPRESA</span>
+<!-- ABOUT -->
+<section class="section container about-section">
 
-  <h2>Experiência e dedicação em cada projeto.</h2>
+  <div class="about-image">
+    <img
+      src="/images/company.jpg"
+      alt="Trabalho de construção e reabilitação"
+      loading="lazy"
+    />
+  </div>
 
-  <p>
-    A Abel Gazil, Lda. desenvolve atividades nas áreas
-    de isolamento térmico, climatização, construção civil
-    e reabilitação de edifícios, oferecendo soluções
-    adaptadas às necessidades de cada cliente.
-  </p>
+  <div class="about-content">
+
+    <span class="eyebrow">A NOSSA EMPRESA</span>
+
+    <h2>
+      Experiência e dedicação
+      em cada projeto.
+    </h2>
+
+    <p>
+      A Abel Gazil, Lda. desenvolve atividades
+      nas áreas de isolamento térmico,
+      climatização, construção civil e
+      reabilitação de edifícios.
+    </p>
+
+    <p>
+      Trabalhamos para apresentar soluções
+      adequadas às necessidades de cada cliente.
+    </p>
+
+    <a routerLink="/empresa" class="text-link">
+      Conheça a nossa empresa →
+    </a>
+
+  </div>
 
 </section>
 
-<section class="services section">
+
+<!-- SERVICES -->
+<section class="section services-section">
 
   <div class="container">
 
-    <span class="eyebrow">O QUE FAZEMOS</span>
-
-    <h2>Os nossos serviços</h2>
+    <div class="section-heading">
+      <span class="eyebrow">O QUE FAZEMOS</span>
+      <h2>As nossas áreas de atividade</h2>
+      <p>
+        Soluções para diferentes necessidades
+        de construção, isolamento e climatização.
+      </p>
+    </div>
 
     <div class="services-grid">
 
       @for (service of services; track service.slug) {
-      <app-service-card [service]="service"></app-service-card>
+      <app-service-card [service]="service" />
       }
 
+    </div>
+
+    <div class="section-action">
+      <a routerLink="/servicos" class="text-link">
+        Conheça todos os serviços →
+      </a>
     </div>
 
   </div>
 
 </section>
 
-<section class="contact-section">
+
+<!-- MATERIALS -->
+<section class="section container">
+
+  <div class="section-heading">
+    <span class="eyebrow">COMÉRCIO DE MATERIAIS</span>
+    <h2>Materiais e soluções</h2>
+    <p>
+      Disponibilizamos materiais de isolamento,
+      revestimento, construção e climatização.
+    </p>
+  </div>
+
+  <div class="materials-grid">
+
+    @for (material of materials; track material.title) {
+
+    <article class="material-card">
+
+      <img
+        [src]="material.image"
+        [alt]="material.title"
+        loading="lazy"
+      />
+
+      <div>
+        <h3>{{ material.title }}</h3>
+        <p>{{ material.description }}</p>
+      </div>
+
+    </article>
+
+    }
+
+  </div>
+
+  <div class="section-action">
+    <a routerLink="/materiais" class="text-link">
+      Conheça os nossos materiais →
+    </a>
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section class="section projects-section">
+
   <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">O NOSSO TRABALHO</span>
+      <h2>Projetos e trabalhos realizados</h2>
+      <p>
+        Conheça alguns exemplos do nosso trabalho.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      @for (project of projects; track project.title) {
+
+      <article class="project-card">
+
+        <img
+          [src]="project.image"
+          [alt]="project.title"
+          loading="lazy"
+        />
+
+        <div class="project-content">
+          <span>{{ project.category }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+    <div class="section-action">
+      <a routerLink="/projetos" class="text-link">
+        Ver projetos →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT CTA -->
+<section class="contact-section">
+
+  <div class="container">
+
+    <span class="eyebrow">ABEL GAZIL, LDA.</span>
 
     <h2>Tem um projeto em mente?</h2>
 
     <p>
-      Entre em contacto connosco e descubra
+      Entre em contacto connosco para conhecer
       as soluções que podemos oferecer.
     </p>
 
-    <a routerLink="/contactos">
+    <a routerLink="/contactos" class="btn-light">
       Fale connosco
     </a>
 
   </div>
+
 </section>
