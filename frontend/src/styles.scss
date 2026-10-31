@@ -1,6 +1,12 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
 :root {
   --color-primary: #CC5456;
   --color-primary-dark: #A83D40;
+  --color-primary-light: #F9EDEE;
 
   --color-text: #252525;
   --color-text-light: #666666;
@@ -10,9 +16,23 @@
 
   --color-border: #E5E5E5;
 
-  --font-family: Arial, Helvetica, sans-serif;
+  --font-family: 'Inter', sans-serif;
 
   --container-width: 1200px;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-card:
+    0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
 * {
@@ -28,6 +48,12 @@ body {
   font-family: var(--font-family);
   color: var(--color-text);
   background: var(--color-background);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 a {
@@ -35,7 +61,10 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -44,6 +73,32 @@ button {
     var(--container-width),
     calc(100% - 40px)
   );
-
   margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--spacing-2xl);
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: var(--spacing-lg);
+
+  h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+    margin: 12px 0;
+  }
+
+  p {
+    color: var(--color-text-light);
+  }
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }

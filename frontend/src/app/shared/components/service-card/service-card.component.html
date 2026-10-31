@@ -1,0 +1,22 @@
+<article class="service-card">
+
+  <img
+    [src]="service.image"
+    [alt]="service.title"
+    loading="lazy"
+  />
+
+  <div class="service-content">
+
+    <h3>{{ service.title }}</h3>
+
+    <p>{{ service.description }}</p>
+
+    <a [routerLink]="['/servicos', service.slug]">
+      Saber mais
+      <span aria-hidden="true">→</span>
+    </a>
+
+  </div>
+
+</article>

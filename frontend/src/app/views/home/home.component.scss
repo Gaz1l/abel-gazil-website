@@ -131,3 +131,15 @@
     min-height: 480px;
   }
 }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 1000px) {
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

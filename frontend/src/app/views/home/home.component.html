@@ -38,7 +38,7 @@
 
 </section>
 
-<section class="services">
+<section class="services section">
 
   <div class="container">
 
@@ -48,37 +48,9 @@
 
     <div class="services-grid">
 
-      <article class="service-card">
-        <h3>Isolamento Térmico</h3>
-        <p>
-          Soluções de isolamento e revestimento
-          para edifícios.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>Climatização</h3>
-        <p>
-          Soluções de climatização para
-          diferentes espaços.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>Construção Civil</h3>
-        <p>
-          Serviços e execução de obras
-          de construção civil.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>Reabilitação</h3>
-        <p>
-          Remodelação e reabilitação
-          de edifícios.
-        </p>
-      </article>
+      @for (service of services; track service.slug) {
+      <app-service-card [service]="service"></app-service-card>
+      }
 
     </div>
 
