@@ -94,48 +94,10 @@
   gap: 20px;
 }
 
-.material-card,
-.project-card {
-  background: white;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-}
-
-.material-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.material-card div,
-.project-content {
-  padding: 20px;
-}
-
-.material-card p,
-.project-content p {
-  color: var(--color-text-light);
-  font-size: 14px;
-}
-
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-}
-
-.project-card img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-}
-
-.project-content span {
-  color: var(--color-primary);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
 }
 
 .section-action {

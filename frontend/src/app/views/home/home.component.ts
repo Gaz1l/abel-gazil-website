@@ -2,12 +2,16 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {Service} from '../../shared/models/service.model';
 import {ServiceCardComponent} from '../../shared/components/service-card/service-card.component';
+import {ProjectCardComponent} from '../../shared/components/project-card/project-card.component';
+import {MaterialCardComponent} from '../../shared/components/material-card/material-card.component';
 import {Project} from '../../shared/models/project.model';
 import {Material} from '../../shared/models/material.model';
 
+
+
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ServiceCardComponent],
+  imports: [RouterLink, ServiceCardComponent, ProjectCardComponent, MaterialCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
