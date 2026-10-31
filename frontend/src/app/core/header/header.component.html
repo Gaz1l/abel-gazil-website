@@ -1,22 +1,86 @@
-<header class="header">
-  <div class="container header-content">
+<header class="site-header">
+  <div class="container header-container">
 
-    <a routerLink="/" class="brand">
-      <div class="brand-symbol">AG</div>
-
-      <div class="brand-text">
-        <strong>Abel Gazil, Lda.</strong>
-        <span>Isolamentos e Climatizações</span>
-      </div>
+    <a
+      routerLink="/"
+      class="brand"
+      aria-label="Abel Gazil, LDA - Página inicial"
+      (click)="closeMenu()"
+    >
+      <img
+        src="/images/logo.png"
+        alt="Abel Gazil, LDA"
+      />
     </a>
 
-    <nav class="navigation">
-      <a routerLink="/">Início</a>
-      <a routerLink="/empresa">A Empresa</a>
-      <a routerLink="/servicos">Serviços</a>
-      <a routerLink="/materiais">Materiais</a>
-      <a routerLink="/projetos">Projetos</a>
-      <a routerLink="/contactos" class="contact-button">
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="main-navigation"
+      [attr.aria-label]="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+    >
+      @if (menuOpen) {
+      <span aria-hidden="true">✕</span>
+      } @else {
+      <span aria-hidden="true">☰</span>
+      }
+    </button>
+
+    <nav
+      id="main-navigation"
+      class="main-navigation"
+      [class.open]="menuOpen"
+      aria-label="Navegação principal"
+    >
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+      >
+        Início
+      </a>
+
+      <a
+        routerLink="/empresa"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        A Empresa
+      </a>
+
+      <a
+        routerLink="/servicos"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Serviços
+      </a>
+
+      <a
+        routerLink="/materiais"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Materiais
+      </a>
+
+      <a
+        routerLink="/projetos"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Projetos
+      </a>
+
+      <a
+        routerLink="/contactos"
+        routerLinkActive="active"
+        class="contact-link"
+        (click)="closeMenu()"
+      >
         Contactos
       </a>
     </nav>
