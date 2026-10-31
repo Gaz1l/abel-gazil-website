@@ -1,4 +1,92 @@
-<section class="container">
-  <h1>Sobre nós</h1>
-  <p>Sobre.</p>
+<section class="about-hero">
+  <div class="container">
+    <span class="eyebrow">A NOSSA EMPRESA</span>
+    <h1>Construímos soluções com qualidade e confiança.</h1>
+    <p>
+      Conheça a Abel Gazil, LDA e as áreas em que desenvolvemos a nossa atividade.
+    </p>
+  </div>
+</section>
+
+<section class="about-intro section">
+  <div class="container intro-grid">
+    <div class="intro-image">
+      <img
+        src="/images/about-company.jpg"
+        alt="Atividade da Abel Gazil"
+      />
+    </div>
+
+    <div class="intro-content">
+      <span class="eyebrow">ABEL GAZIL, LDA</span>
+      <h2>Uma empresa dedicada à construção e ao conforto dos edifícios.</h2>
+
+      <p>
+        A Abel Gazil, LDA desenvolve a sua atividade nas áreas dos
+        isolamentos térmicos, climatização, construção civil e
+        remodelação e reabilitação de edifícios.
+      </p>
+
+      <p>
+        A empresa disponibiliza também materiais de isolamento,
+        revestimento, construção e climatização, procurando responder
+        às diferentes necessidades dos seus clientes.
+      </p>
+
+      <a routerLink="/contactos" class="btn btn-primary">
+        Entre em contacto
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="values-section section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">OS NOSSOS PRINCÍPIOS</span>
+      <h2>O que valorizamos</h2>
+    </div>
+
+    <div class="values-grid">
+      @for (value of values; track value.title) {
+      <article class="value-card">
+        <span class="value-icon">{{ value.icon }}</span>
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.description }}</p>
+      </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="areas-section section">
+  <div class="container areas-grid">
+    <div>
+      <span class="eyebrow">O QUE FAZEMOS</span>
+      <h2>As nossas áreas de atividade</h2>
+      <p>
+        Trabalhamos em diferentes áreas relacionadas com a construção,
+        eficiência térmica e climatização.
+      </p>
+    </div>
+
+    <ul>
+      @for (area of areas; track area) {
+      <li>
+        <span>✓</span>
+        {{ area }}
+      </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="about-cta section">
+  <div class="container">
+    <h2>Tem um projeto em mente?</h2>
+    <p>Fale connosco e conheça as soluções que podemos disponibilizar.</p>
+    <a routerLink="/contactos" class="btn btn-light">
+      Contacte-nos
+    </a>
+  </div>
 </section>

@@ -1,0 +1,141 @@
+.about-hero {
+  background: var(--color-dark);
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+
+  h1 {
+    max-width: 800px;
+    margin: 16px auto;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #dedede;
+    line-height: 1.7;
+  }
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.intro-grid,
+.areas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.intro-image img {
+  width: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.intro-content {
+  h2 {
+    margin: 14px 0;
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  p {
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    margin-bottom: 18px;
+  }
+}
+
+.values-section {
+  background: var(--color-background-alt);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h2 {
+    margin-top: 10px;
+  }
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.value-card {
+  background: white;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  h3 {
+    margin: 18px 0 10px;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+}
+
+.value-icon {
+  font-size: 1.8rem;
+  color: var(--color-primary);
+}
+
+.areas-grid {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+
+    span {
+      color: var(--color-primary);
+      margin-right: 12px;
+    }
+  }
+}
+
+.about-cta {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+
+  p {
+    margin: 12px 0 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 70px 20px;
+  }
+
+  .intro-grid,
+  .areas-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .intro-image img {
+    min-height: 260px;
+  }
+}

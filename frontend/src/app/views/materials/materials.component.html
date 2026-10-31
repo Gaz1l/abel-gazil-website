@@ -1,4 +1,62 @@
-<section class="container">
-  <h1>Os nossos materiais</h1>
-  <p>Conheça os materiais da Abel Gazil, Lda.</p>
+<section class="materials-hero">
+  <div class="container">
+    <span class="eyebrow">OS NOSSOS MATERIAIS</span>
+    <h1>Materiais para construção, isolamento e climatização.</h1>
+    <p>
+      Conheça algumas das categorias de materiais disponibilizadas
+      pela Abel Gazil, LDA.
+    </p>
+  </div>
+</section>
+
+<section class="materials-catalog section">
+  <div class="container">
+    <div class="catalog-heading">
+      <span class="eyebrow">CATÁLOGO</span>
+      <h2>As nossas categorias</h2>
+      <p>
+        Consulte as diferentes categorias e contacte-nos para obter
+        mais informações sobre os materiais disponíveis.
+      </p>
+    </div>
+
+    <div class="materials-grid">
+      @for (category of categories; track category.title) {
+      <article class="material-card">
+        <img [src]="category.image" [alt]="category.title" />
+
+        <div class="material-content">
+          <h3>{{ category.title }}</h3>
+          <p>{{ category.description }}</p>
+
+          <ul>
+            @for (example of category.examples; track example) {
+            <li>{{ example }}</li>
+            }
+          </ul>
+
+          <a
+            routerLink="/contactos"
+            class="material-link"
+          >
+            Pedir informações
+            <span>→</span>
+          </a>
+        </div>
+      </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="materials-cta section">
+  <div class="container">
+    <h2>Procura um material específico?</h2>
+    <p>
+      Contacte-nos para confirmar a disponibilidade e obter informações.
+    </p>
+    <a routerLink="/contactos" class="btn btn-light">
+      Fale connosco
+    </a>
+  </div>
 </section>
