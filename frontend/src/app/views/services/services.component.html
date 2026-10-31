@@ -1,4 +1,135 @@
-<section class="container">
-  <h1>Os nossos serviços</h1>
-  <p>Conheça as soluções da Abel Gazil, Lda.</p>
+<!-- HERO -->
+<section class="services-hero">
+
+  <div class="container">
+
+    <span class="eyebrow">ABEL GAZIL, LDA.</span>
+
+    <h1>Os nossos serviços</h1>
+
+    <p>
+      Soluções nas áreas de isolamento térmico,
+      climatização, construção civil e reabilitação
+      de edifícios.
+    </p>
+
+    <a routerLink="/contactos" class="btn-primary">
+      Solicitar orçamento
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- SERVICE OVERVIEW -->
+<section class="section container">
+
+  <div class="section-heading">
+    <span class="eyebrow">AS NOSSAS ÁREAS</span>
+    <h2>Soluções para diferentes necessidades</h2>
+    <p>
+      Conheça as nossas principais áreas de atividade.
+    </p>
+  </div>
+
+  <div class="service-overview-grid">
+
+    @for (service of services; track service.slug) {
+
+    <a
+      class="overview-card"
+      [href]="'#' + service.slug"
+    >
+      <img [src]="service.image" [alt]="service.title" />
+
+      <div class="overview-content">
+        <h3>{{ service.title }}</h3>
+        <span>Conhecer serviço →</span>
+      </div>
+
+    </a>
+
+    }
+
+  </div>
+
+</section>
+
+
+<!-- DETAILED SERVICES -->
+<section class="service-details">
+
+  @for (service of services; track service.slug; let i = $index) {
+
+  <article
+    class="service-detail"
+    [id]="service.slug"
+    [class.reverse]="i % 2 !== 0"
+  >
+
+    <div class="container service-detail-content">
+
+      <div class="service-detail-image">
+        <img
+          [src]="service.image"
+          [alt]="service.title"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="service-detail-text">
+
+          <span class="eyebrow">
+            SERVIÇO 0{{ i + 1 }}
+          </span>
+
+        <h2>{{ service.title }}</h2>
+
+        <p>{{ service.description }}</p>
+
+        <ul>
+          @for (detail of service.details; track detail) {
+          <li>{{ detail }}</li>
+          }
+        </ul>
+
+        <a
+          routerLink="/contactos"
+          class="btn-primary"
+        >
+          Pedir informações
+        </a>
+
+      </div>
+
+    </div>
+
+  </article>
+
+  }
+
+</section>
+
+
+<!-- CONTACT CTA -->
+<section class="services-cta">
+
+  <div class="container">
+
+    <span class="eyebrow">ABEL GAZIL, LDA.</span>
+
+    <h2>Precisa de uma solução para o seu projeto?</h2>
+
+    <p>
+      Entre em contacto connosco para obter
+      mais informações sobre os nossos serviços.
+    </p>
+
+    <a routerLink="/contactos" class="btn-light">
+      Fale connosco
+    </a>
+
+  </div>
+
 </section>

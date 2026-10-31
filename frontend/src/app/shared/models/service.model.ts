@@ -3,4 +3,5 @@ export interface Service {
   description: string;
   image: string;
   slug: string;
+  details?: string[];
 }
