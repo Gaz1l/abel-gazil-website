@@ -1,4 +1,170 @@
-<section class="container">
-  <h1>Os nossos contactos</h1>
-  <p>Conheça os contactos da Abel Gazil, Lda.</p>
+<section class="contact-hero">
+  <div class="container">
+    <span class="eyebrow">CONTACTE-NOS</span>
+    <h1>Vamos falar sobre o seu projeto?</h1>
+    <p>
+      Estamos disponíveis para esclarecer dúvidas e receber
+      pedidos de informação.
+    </p>
+  </div>
+</section>
+
+<section class="contact-section section">
+  <div class="container contact-grid">
+
+    <div class="contact-information">
+      <span class="eyebrow">FALE CONNOSCO</span>
+      <h2>Entre em contacto com a Abel Gazil, LDA.</h2>
+
+      <p>
+        Utilize o formulário ou os nossos contactos para nos
+        apresentar o seu pedido.
+      </p>
+
+      <div class="contact-detail">
+        <span class="detail-icon">⌖</span>
+        <div>
+          <h3>Localização</h3>
+          <p>Abrantes, Portugal</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="detail-icon">✉</span>
+        <div>
+          <h3>Email</h3>
+          <p>Adicionar email da empresa</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="detail-icon">☎</span>
+        <div>
+          <h3>Telefone</h3>
+          <p>Adicionar telefone da empresa</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-container">
+      <h2>Envie-nos uma mensagem</h2>
+      <p class="form-intro">
+        Preencha os campos abaixo. Os campos assinalados com *
+        são obrigatórios.
+      </p>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-field">
+          <label for="name">Nome *</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="O seu nome"
+            autocomplete="name"
+          />
+
+          @if (controls['name'].touched && controls['name'].hasError('required')) {
+          <span class="error-message">O nome é obrigatório.</span>
+          } @else if (controls['name'].touched && controls['name'].hasError('minlength')) {
+          <span class="error-message">O nome deve ter pelo menos 2 caracteres.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email *</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="O seu email"
+            autocomplete="email"
+          />
+
+          @if (controls['email'].touched && controls['email'].hasError('required')) {
+          <span class="error-message">O email é obrigatório.</span>
+          } @else if (controls['email'].touched && controls['email'].hasError('email')) {
+          <span class="error-message">Introduza um email válido.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Telefone</label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="O seu número de telefone"
+            autocomplete="tel"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Assunto *</label>
+          <select id="subject" formControlName="subject">
+            <option value="">Selecione um assunto</option>
+            <option value="Isolamento térmico">Isolamento térmico</option>
+            <option value="Climatização">Climatização</option>
+            <option value="Construção civil">Construção civil</option>
+            <option value="Remodelação e reabilitação">
+              Remodelação e reabilitação
+            </option>
+            <option value="Materiais">Materiais</option>
+            <option value="Outro">Outro</option>
+          </select>
+
+          @if (controls['subject'].touched && controls['subject'].hasError('required')) {
+          <span class="error-message">Selecione um assunto.</span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="message">Mensagem *</label>
+          <textarea
+            id="message"
+            rows="5"
+            formControlName="message"
+            placeholder="Descreva o seu pedido..."
+          ></textarea>
+
+          @if (controls['message'].touched && controls['message'].hasError('required')) {
+          <span class="error-message">A mensagem é obrigatória.</span>
+          } @else if (controls['message'].touched && controls['message'].hasError('minlength')) {
+          <span class="error-message">
+              A mensagem deve ter pelo menos 10 caracteres.
+            </span>
+          }
+        </div>
+
+        <div class="privacy-field">
+          <input
+            id="privacy"
+            type="checkbox"
+            formControlName="privacy"
+          />
+          <label for="privacy">
+            Autorizo a utilização dos dados fornecidos para responder
+            ao meu pedido de contacto. *
+          </label>
+        </div>
+
+        @if (controls['privacy'].touched && controls['privacy'].invalid) {
+        <span class="error-message">
+            É necessário aceitar esta condição para continuar.
+          </span>
+        }
+
+        <button type="submit" class="btn btn-primary">
+          Enviar mensagem
+        </button>
+
+        <p class="form-disclaimer">
+          Ao continuar, será aberta a aplicação de email configurada
+          no seu dispositivo.
+        </p>
+
+      </form>
+    </div>
+  </div>
 </section>
